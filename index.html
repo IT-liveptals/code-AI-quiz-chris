@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>CodeQuiz AI</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Syne:wght@400;700;800&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+  <!-- SCREEN 1: SETUP -->
+  <div id="screen-setup" class="screen active">
+    <div class="bg-grid"></div>
+    <div class="setup-container">
+      <div class="logo">
+        <span class="logo-icon">⚡</span>
+        <h1>CodeQuiz <span class="accent">AI</span></h1>
+        <p class="tagline">Test your programming knowledge — powered by AI</p>
+      </div>
+
+      <div class="card">
+        <label class="field-label">Choose a Topic</label>
+        <div class="topic-grid" id="topicGrid">
+          <button class="topic-btn active" data-topic="HTML">HTML</button>
+          <button class="topic-btn" data-topic="CSS">CSS</button>
+          <button class="topic-btn" data-topic="JavaScript">JavaScript</button>
+          <button class="topic-btn" data-topic="PHP">PHP</button>
+          <button class="topic-btn" data-topic="Python">Python</button>
+          <button class="topic-btn" data-topic="React">React</button>
+          <button class="topic-btn" data-topic="Vue">Vue</button>
+          <button class="topic-btn" data-topic="Node.js">Node.js</button>
+          <button class="topic-btn" data-topic="TypeScript">TypeScript</button>
+          <button class="topic-btn" data-topic="SQL">SQL</button>
+          <button class="topic-btn" data-topic="Git">Git</button>
+          <button class="topic-btn" data-topic="Docker">Docker</button>
+        </div>
+
+        <div class="divider"><span>or enter custom</span></div>
+
+        <div class="custom-input-wrap">
+          <input
+            type="text"
+            id="customTopic"
+            class="custom-input"
+            placeholder="e.g. GraphQL, Rust, Tailwind CSS…"
+            maxlength="60"
+          />
+        </div>
+
+        <label class="field-label mt">Difficulty</label>
+        <div class="diff-row">
+          <button class="diff-btn active" data-diff="Beginner">Beginner</button>
+          <button class="diff-btn" data-diff="Intermediate">Intermediate</button>
+          <button class="diff-btn" data-diff="Advanced">Advanced</button>
+        </div>
+
+        <label class="field-label mt">Number of Questions</label>
+        <div class="diff-row">
+          <button class="count-btn active" data-count="5">5</button>
+          <button class="count-btn" data-count="10">10</button>
+          <button class="count-btn" data-count="15">15</button>
+        </div>
+
+        <button class="start-btn" id="startBtn">
+          <span id="startBtnText">Generate Quiz</span>
+          <span class="btn-icon">→</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCREEN 2: LOADING -->
+  <div id="screen-loading" class="screen">
+    <div class="bg-grid"></div>
+    <div class="loading-container">
+      <div class="loader-ring"></div>
+      <p class="loading-topic" id="loadingTopic">Generating quiz…</p>
+      <p class="loading-sub">AI is crafting your questions</p>
+    </div>
+  </div>
+
+  <!-- SCREEN 3: QUIZ -->
+  <div id="screen-quiz" class="screen">
+    <div class="bg-grid"></div>
+    <div class="quiz-container">
+      <div class="quiz-header">
+        <div class="quiz-meta">
+          <span id="quizTopicLabel" class="topic-label"></span>
+          <span id="quizDiffLabel" class="diff-label"></span>
+        </div>
+        <div class="progress-wrap">
+          <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+          <span id="progressText" class="progress-text">1 / 10</span>
+        </div>
+      </div>
+
+      <div class="question-card" id="questionCard">
+        <div class="q-number" id="qNumber">Q1</div>
+        <p class="q-text" id="qText"></p>
+        <div class="options" id="optionsContainer"></div>
+        <div class="feedback" id="feedback" style="display:none"></div>
+        <button class="next-btn" id="nextBtn" style="display:none">Next Question →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCREEN 4: RESULTS -->
+  <div id="screen-results" class="screen">
+    <div class="bg-grid"></div>
+    <div class="results-container">
+      <div class="score-ring-wrap">
+        <svg class="score-ring" viewBox="0 0 120 120">
+          <circle class="ring-bg" cx="60" cy="60" r="50"/>
+          <circle class="ring-fill" id="ringFill" cx="60" cy="60" r="50"/>
+        </svg>
+        <div class="score-label">
+          <span id="scoreNum">0</span>
+          <span class="score-denom" id="scoreDenom">/10</span>
+        </div>
+      </div>
+      <h2 id="scoreMsg" class="score-msg"></h2>
+      <p id="scoreDesc" class="score-desc"></p>
+
+      <div class="result-actions">
+        <button class="restart-btn" id="restartBtn">Try Again ↺</button>
+        <button class="new-btn" id="newQuizBtn">New Topic →</button>
+      </div>
+
+      <div class="answer-review" id="answerReview"></div>
+    </div>
+  </div>
+
+  <!-- ERROR TOAST -->
+  <div id="errorToast" class="error-toast" style="display:none">
+    <span class="toast-icon">⚠️</span>
+    <span id="errorMsg"></span>
+    <button class="toast-close" id="toastClose">✕</button>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
